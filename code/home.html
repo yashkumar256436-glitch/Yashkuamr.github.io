@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Animated Search</title>
+    <!-- Font Awesome for White Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+    const regForm = document.getElementById('regForm');
+
+if (regForm) {
+    regForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+        if (fullName === "" || email === "" || password === "") {
+            alert("कृपया सभी जानकारियां पूरी भरें!");
+            return; 
+        }
+
+        if (!emailPattern.test(email)) {
+            alert("कृपया सही ईमेल (जैसे name@gmail.com) डालें!");
+            return; 
+        }
+
+        if (password.length < 6) {
+            alert("पासवर्ड कम से कम 6 अक्षरों का होना चाहिए!");
+            return; 
+        }
+
+        console.log("सब सही है! रीडायरेक्ट हो रहा है...");
+        
+        // बिना किसी रुकावट के होम पेज पर भेजने के लिए
+        window.location.replace("home.html"); 
+    });
+} else {
+    console.error("HTML में regForm ID नहीं मिली!");
+}
+
+</head>
+<body>
+
+    <nav class="navbar">
+        <!-- Home Icon -->
+        <div class="nav-item">
+            <i class="fa-solid fa-house"></i>
+        </div>
+
+        <!-- Animated Search Bar -->
+        <div class="search-wrapper">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Type to search...">
+                <button class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Icon -->
+        <div class="nav-item">
+            <i class="fa-solid fa-circle-user"></i>
+            <div class="profile-container">
+    <div class="profile-circle" onclick="toggleMenu()">
+        <span id="userInitial">U</span> <!-- User ka pehla letter -->
+    </div>
+    
+    <!-- Logout Menu (Jo click par khulega) -->
+    <div class="dropdown-menu" id="logoutMenu">
+        <p id="fullUserName">User Name</p>
+        <hr>
+        <a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+</div>
+        </div>
+    </nav>
+   <script>
+function toggleMenu() {
+    var menu = document.getElementById("logoutMenu");
+    // Check karein ki menu mil raha hai ya nahi
+    if (menu) {
+        menu.classList.toggle("active");
+    }
+}
+
+// Bahar click karne par menu band ho jaye
+window.onclick = function(event) {
+    if (!event.target.closest('.profile-container')) {
+        var menu = document.getElementById("logoutMenu");
+        if (menu && menu.classList.contains('active')) {
+            menu.classList.remove('active');
+        }
+    }
+}
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Notes</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- Center Creator Section -->
+        <div class="creator-section">
+            <div class="note-creator" id="openNoteBtn">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>Write a new note...</span>
+            </div>
+        </div>
+
+        <!-- Notes Grid Area -->
+        <div class="notes-grid" id="notesGrid">
+            <!-- Save kiye huye notes yahan aayenge -->
+        </div>
+    </div>
+
+    <!-- Modal for Writing Note -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <h3>Create a New Note</h3>
+            <textarea id="noteInput" placeholder="Enter your thoughts here..."></textarea>
+            <div class="modal-buttons">
+                <button class="btn-cancel" id="closeNoteBtn">Cancel</button>
+                <button class="btn-save" id="saveNoteBtn">Save Note</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+ 
+</body>
+</html>
